@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felic BG Studio — Abstract Background Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5efc'/%3E%3Cstop offset='.5' stop-color='%2300d4ff'/%3E%3Cstop offset='1' stop-color='%23ff5c8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ===================== Header ===================== -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Felic <small>BG Studio</small></span>
+      </div>
+
+      <form class="promptbar" id="promptForm" autocomplete="off">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4"/><path d="M13 3l3.5 8.5L25 15l-8.5 3.5L13 27"/></svg>
+        <input id="promptInput" type="text"
+          placeholder="Describe a background…  e.g. “slow teal & violet smoke, subtle and dark”" />
+        <button class="btn primary pill" type="submit">Generate</button>
+      </form>
+
+      <button class="btn ghost" id="randomBtn" title="Randomize parameters">Surprise me</button>
+    </header>
+
+    <!-- ===================== Left: preset library ===================== -->
+    <aside class="panel left">
+      <div class="section">
+        <div class="section-title">Library</div>
+      </div>
+      <div id="library"></div>
+    </aside>
+
+    <!-- ===================== Center: stage ===================== -->
+    <main class="stage" id="stage">
+      <div class="stage-toolbar" id="aspectBar"></div>
+      <div class="stage-frame" id="stageFrame">
+        <canvas id="preview"></canvas>
+        <div class="safe-area" id="safeArea"></div>
+      </div>
+      <div class="stage-status" id="status">—</div>
+    </main>
+
+    <!-- ===================== Right: inspector + export ===================== -->
+    <aside class="panel right">
+      <div class="section">
+        <div class="section-title">
+          <span id="inspectorTitle">Parameters</span>
+          <button class="btn ghost" id="resetBtn" style="padding:4px 9px;font-size:11px">Reset</button>
+        </div>
+      </div>
+      <div id="inspector"></div>
+
+      <div class="divider" style="margin: 10px 14px"></div>
+
+      <div class="section">
+        <div class="section-title">Export</div>
+      </div>
+      <div id="exportPanel"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
