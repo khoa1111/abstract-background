@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+dist/
+.vite/
+# exported videos
+*.mp4
+*.webm
