@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FELIC Backdrop Engine — Animated Event Backgrounds</title>
+  <meta name="description" content="Generate animated abstract backgrounds for event LED visuals — hundreds of presets, adjustable parameters, video export at any resolution.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎇</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <b>FELIC<em>·</em>BACKDROP</b>
+      <span>Engine</span>
+    </div>
+    <div class="prompt-wrap">
+      <input id="promptInput" type="text"
+        placeholder='Describe a background… e.g. "gold particles sang trọng gala" or "vũ trụ tím galaxy"'>
+      <button class="btn primary" id="promptBtn">Generate</button>
+    </div>
+    <button class="btn" id="randomBtn" title="Random preset">🎲 Random</button>
+  </header>
+
+  <aside id="library">
+    <div class="lib-head">
+      <input id="search" type="text" placeholder="Search presets…">
+    </div>
+    <div id="cats"></div>
+    <div class="lib-count" id="libCount"></div>
+    <div id="grid"></div>
+  </aside>
+
+  <main id="stage">
+    <div class="stage-canvas-wrap">
+      <div class="canvas-frame">
+        <canvas id="view"></canvas>
+        <div class="canvas-badge" id="badge">1920 × 1080 · 16:9</div>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="name" id="presetName">—<small id="presetMeta"></small></div>
+      <span class="time" id="clock">0.0s</span>
+      <button class="btn" id="playBtn">⏸ Pause</button>
+      <button class="btn" id="restartBtn">↺ Restart</button>
+      <select id="aspect" title="Preview aspect ratio">
+        <option value="16:9">16:9 landscape</option>
+        <option value="32:9">32:9 LED ultrawide</option>
+        <option value="9:16">9:16 vertical</option>
+        <option value="1:1">1:1 square</option>
+        <option value="4:3">4:3</option>
+      </select>
+      <button class="btn" id="fsBtn" title="Fullscreen preview">⛶</button>
+    </div>
+  </main>
+
+  <aside id="controls">
+    <div class="section">
+      <h3>Colors <button class="btn small" id="swapColors" title="Rotate colors">⇄ Rotate</button></h3>
+      <div class="colors">
+        <div class="color-slot"><input type="color" id="colA"><label>Base</label></div>
+        <div class="color-slot"><input type="color" id="colB"><label>Primary</label></div>
+        <div class="color-slot"><input type="color" id="colC"><label>Accent</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Motion &amp; Form <button class="btn small" id="resetParams">Reset</button></h3>
+      <div id="sliders"></div>
+    </div>
+
+    <div class="section">
+      <h3>Post FX</h3>
+      <div id="postSliders"></div>
+    </div>
+
+    <div class="section">
+      <h3>Export</h3>
+      <div class="export-grid">
+        <div class="field full">
+          <label>Size</label>
+          <select id="sizeSel"></select>
+        </div>
+        <div class="custom-size" id="customSize">
+          <div class="field"><label>Width</label><input type="number" id="customW" value="1920" min="16" max="7680" step="2"></div>
+          <div class="field"><label>Height</label><input type="number" id="customH" value="1080" min="16" max="7680" step="2"></div>
+        </div>
+        <div class="field">
+          <label>Duration (s)</label>
+          <input type="number" id="durInput" value="10" min="1" max="120" step="1">
+        </div>
+        <div class="field">
+          <label>Frame rate</label>
+          <select id="fpsSel">
+            <option value="24">24 fps</option>
+            <option value="25">25 fps</option>
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </div>
+      </div>
+      <div class="export-actions">
+        <button class="btn primary" id="recordBtn">⏺ Export video</button>
+        <button class="btn" id="pngBtn">🖼 PNG</button>
+      </div>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <div class="progress-label">
+          <span id="progressText">Recording…</span>
+          <button class="btn small danger" id="cancelBtn">Cancel</button>
+        </div>
+      </div>
+      <p class="hint">
+        Video exports as <b>WebM</b> (VP9), rendered in real time at the exact
+        pixel size you choose — Resolume, PVP, watchout and all major media
+        servers read WebM directly. For MP4, convert with
+        <code>ffmpeg -i in.webm -c:v libx264 out.mp4</code>. 4K export needs a
+        reasonably fast GPU.
+      </p>
+    </div>
+  </aside>
+</div>
+<div id="toast"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
